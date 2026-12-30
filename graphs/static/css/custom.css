@@ -1,0 +1,13 @@
+
+/* Navbar visibility fix */
+.navbar {
+    display: block !important;
+    visibility: visible !important;
+}
+
+/* Map Styles */
+#map {
+    height: 500px;
+    width: 100%;
+}
+

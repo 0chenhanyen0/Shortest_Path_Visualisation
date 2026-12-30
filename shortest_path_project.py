@@ -81,3 +81,11 @@ def run_dijkstra(
         "total_graph_nodes": G.number_of_nodes(),
         "total_graph_edges": G.number_of_edges(),
     }
+
+
+def resolve_address_to_node(G: nx.MultiDiGraph, query: str) -> tuple[int, float, float]:
+    """Geocode an address/landmark query to (nearest_node_id, node_lat, node_lon)."""
+    lat, lon = ox.geocoder.geocode(query)
+    node_id = ox.distance.nearest_nodes(G, X=lon, Y=lat)
+    node_data = G.nodes[node_id]
+    return node_id, float(node_data["y"]), float(node_data["x"])
